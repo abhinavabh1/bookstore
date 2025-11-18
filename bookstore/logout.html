@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logout</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="flex items-center justify-center h-screen bg-amber-50">
+    <div class="bg-white p-8 rounded-lg shadow-md text-center max-w-md">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4">Logged Out Successfully</h2>
+        <p class="text-gray-600 mb-6">You have been safely logged out. Redirecting to home...</p>
+        <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-yellow-500 mx-auto"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Clear all user-specific data from local storage
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('cart');
+            localStorage.removeItem('wishlist');
+            
+            // Notify the parent window to update auth links immediately
+            window.parent.postMessage('update-auth', '*');
+
+            // After 2 seconds, redirect the main window back to the homepage.
+            setTimeout(() => {
+                // window.top refers to the main index.html window, not the iframe
+                window.top.location.href = 'index.html';
+            }, 2000); 
+        });
+    </script>
+</body>
+</html>

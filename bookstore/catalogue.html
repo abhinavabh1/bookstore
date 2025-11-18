@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Catalogue</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="inner-page-container">
+        <div class="flex justify-between items-center mb-6">
+            <h2 id="catalogue-title" class="text-2xl font-bold text-gray-800 m-0">All Books</h2>
+            
+            <div class="flex items-center">
+                <label for="sort-filter" class="mr-2 text-gray-600 font-medium">Sort by:</label>
+                <select id="sort-filter" class="border border-gray-300 rounded px-3 py-1 focus:outline-none focus:border-yellow-500">
+                    <option value="default">Default</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                </select>
+            </div>
+        </div>
+
+        <p id="no-results-message" class="hidden text-red-500 text-center py-4">No books found matching your criteria.</p>
+
+        <div class="overflow-x-auto">
+            <table class="w-full">
+                <thead>
+                    <tr>
+                        <th>Cover</th>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Publisher</th>
+                        <th>Price</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="catalogue-body">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="catalogue.js"></script>
+    <script src="cart_script.js"></script> 
+</body>
+</html>

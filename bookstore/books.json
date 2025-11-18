@@ -1,0 +1,83 @@
+[
+  {
+    "id": "cse001",
+    "title": "Introduction to Algorithms",
+    "author": "Thomas H. Cormen",
+    "publisher": "MIT Press",
+    "price": 950.00,
+    "category": "cse",
+    "image": "https://m.media-amazon.com/images/I/41SNoh5ZhOL._SY445_SX342_.jpg"
+  },
+  {
+    "id": "cse002",
+    "title": "Clean Code",
+    "author": "Robert C. Martin",
+    "publisher": "Prentice Hall",
+    "price": 1200.00,
+    "category": "cse",
+    "image": "https://m.media-amazon.com/images/I/41xShlnTZTL._SX376_BO1,204,203,200_.jpg"
+  },
+  {
+    "id": "cse003",
+    "title": "The Pragmatic Programmer",
+    "author": "Andrew Hunt",
+    "publisher": "Addison-Wesley",
+    "price": 1500.00,
+    "category": "cse",
+    "image": "https://m.media-amazon.com/images/I/51W1sBPO7tL._SX380_BO1,204,203,200_.jpg"
+  },
+  {
+    "id": "civ001",
+    "title": "Basic Civil Engineering",
+    "author": "S.S. Bhavikatti",
+    "publisher": "New Age International",
+    "price": 450.00,
+    "category": "civil",
+    "image": "https://m.media-amazon.com/images/I/71s+5N7yZRL._SY522_.jpg"
+  },
+  {
+    "id": "civ002",
+    "title": "Strength of Materials",
+    "author": "R.K. Bansal",
+    "publisher": "Laxmi Publications",
+    "price": 780.00,
+    "category": "civil",
+    "image": "https://m.media-amazon.com/images/I/51+cKqj+bSL._SX361_BO1,204,203,200_.jpg"
+  },
+  {
+    "id": "ece001",
+    "title": "Digital Signal Processing",
+    "author": "John G. Proakis",
+    "publisher": "Pearson",
+    "price": 1100.00,
+    "category": "ece",
+    "image": "https://m.media-amazon.com/images/I/41M7-tB1kGL._SX382_BO1,204,203,200_.jpg"
+  },
+  {
+    "id": "ece002",
+    "title": "Microelectronic Circuits",
+    "author": "Adel S. Sedra",
+    "publisher": "Oxford",
+    "price": 980.00,
+    "category": "ece",
+    "image": "https://m.media-amazon.com/images/I/71NqI-kK9lL._SY522_.jpg"
+  },
+  {
+    "id": "eee001",
+    "title": "Electric Machinery",
+    "author": "A.E. Fitzgerald",
+    "publisher": "McGraw Hill",
+    "price": 850.00,
+    "category": "eee",
+    "image": "https://m.media-amazon.com/images/I/51Wf+7XqG+L._SX373_BO1,204,203,200_.jpg"
+  },
+  {
+    "id": "eee002",
+    "title": "Power System Analysis",
+    "author": "John J. Grainger",
+    "publisher": "McGraw Hill",
+    "price": 920.00,
+    "category": "eee",
+    "image": "https://m.media-amazon.com/images/I/51Z7+F-ehuL._SX370_BO1,204,203,200_.jpg"
+  }
+]

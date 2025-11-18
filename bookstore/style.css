@@ -1,0 +1,120 @@
+/* Main Font */
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Dropdown Menu Styles */
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 10;
+    width: 250px;
+    margin-top: 0.5rem;
+    background-color: #fbd38d; /* Yellowish background */
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: opacity 150ms ease-out, transform 150ms ease-out;
+}
+
+.dropdown-menu.hidden {
+    opacity: 0;
+    transform: scale(0.95);
+    pointer-events: none;
+}
+
+.dropdown-menu a {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    color: #2d3748; /* Dark gray text */
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px solid #f6ad55; /* Slightly darker yellow border */
+}
+
+.dropdown-menu a:last-child {
+    border-bottom: none;
+}
+
+.dropdown-menu a:hover {
+    background-color: #fefcbf; /* Lighter yellow on hover */
+}
+
+.dropdown-menu svg {
+    margin-right: 12px;
+    width: 20px;
+    height: 20px;
+    color: #2d3748;
+}
+
+/* Inner Page Layouts (Cart, Wishlist, etc.) */
+.inner-page-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    background-color: #ffffff;
+    min-height: 100vh;
+}
+
+h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1a202c;
+    margin-bottom: 1.5rem;
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 2rem;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+    background-color: #f7fafc;
+    font-weight: 600;
+}
+
+img {
+    max-width: 60px;
+    border-radius: 4px;
+}
+
+/* Buttons */
+button {
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.remove-btn {
+    background-color: #e53e3e;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 0.875rem;
+}
+
+.remove-btn:hover {
+    background-color: #c53030;
+}
+
+/* Quantity Controls */
+.quantity-control {
+    display: flex;
+    align-items: center;
+}
+
+.quantity-input {
+    width: 50px;
+    text-align: center;
+    border: 1px solid #cbd5e0;
+    margin: 0 8px;
+    padding: 4px;
+}

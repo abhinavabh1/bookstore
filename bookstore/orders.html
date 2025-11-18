@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="inner-page-container">
+        <h2>My Orders</h2>
+        
+        <div class="overflow-x-auto bg-white rounded-lg shadow-sm border border-gray-200">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr>
+                        <th class="p-4 border-b bg-gray-50 font-semibold text-gray-700">Order ID</th>
+                        <th class="p-4 border-b bg-gray-50 font-semibold text-gray-700">Date</th>
+                        <th class="p-4 border-b bg-gray-50 font-semibold text-gray-700">Status</th>
+                        <th class="p-4 border-b bg-gray-50 font-semibold text-gray-700">Total</th>
+                        <th class="p-4 border-b bg-gray-50 font-semibold text-gray-700">Action</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                    <tr class="hover:bg-gray-50 transition">
+                        <td class="p-4 font-mono text-sm text-gray-600">#ORD-2938</td>
+                        <td class="p-4 text-gray-800">Oct 24, 2025</td>
+                        <td class="p-4">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                Delivered
+                            </span>
+                        </td>
+                        <td class="p-4 font-bold text-gray-800">₹1,250.00</td>
+                        <td class="p-4">
+                            <button onclick="viewInvoice('ORD-2938')" class="text-blue-600 hover:text-blue-800 hover:underline text-sm font-medium focus:outline-none">
+                                View Invoice
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr class="hover:bg-gray-50 transition">
+                        <td class="p-4 font-mono text-sm text-gray-600">#ORD-3001</td>
+                        <td class="p-4 text-gray-800">Nov 10, 2025</td>
+                        <td class="p-4">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                                Shipped
+                            </span>
+                        </td>
+                        <td class="p-4 font-bold text-gray-800">₹890.00</td>
+                        <td class="p-4">
+                            <button onclick="trackPackage('ORD-3001')" class="text-blue-600 hover:text-blue-800 hover:underline text-sm font-medium focus:outline-none">
+                                Track Package
+                            </button>
+                        </td>
+                    </tr>
+                    
+                    <tr class="hover:bg-gray-50 transition">
+                        <td class="p-4 font-mono text-sm text-gray-600">#ORD-3155</td>
+                        <td class="p-4 text-gray-800">Nov 15, 2025</td>
+                        <td class="p-4">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                                Processing
+                            </span>
+                        </td>
+                        <td class="p-4 font-bold text-gray-800">₹450.00</td>
+                        <td class="p-4">
+                             <span class="text-gray-400 text-sm italic">Invoice unavailable</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="mt-6 text-gray-500 text-sm text-center">Showing recent orders for user@example.com</p>
+    </div>
+
+    <script>
+        // Function to simulate viewing an invoice
+        function viewInvoice(orderId) {
+            // In a real app, this would open a PDF or a new page
+            alert(`📄 Generating Invoice for Order ${orderId}...\n\n(This is a demo feature. In a real app, a PDF would open here.)`);
+        }
+
+        // Function to simulate tracking a package
+        function trackPackage(orderId) {
+            // In a real app, this would redirect to a courier API
+            const statuses = [
+                "Out for Delivery", 
+                "Arrived at Sorting Hub", 
+                "In Transit to Next Facility"
+            ];
+            const randomStatus = statuses[Math.floor(Math.random() * statuses.length)];
+            
+            alert(`🚚 Tracking Status for ${orderId}:\n\nCurrent Status: ${randomStatus}\nLocation: Chennai Hub\nEstimated Delivery: Tomorrow`);
+        }
+    </script>
+</body>
+</html>

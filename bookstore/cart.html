@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="inner-page-container">
+        <h2>Your Shopping Cart</h2>
+        
+        <div id="cart-content" class="cart-content">
+            
+            <div id="cart-empty-message" class="hidden text-center py-8">
+                <p class="text-gray-600 text-lg mb-4">Your cart is currently empty. Start adding some amazing books!</p>
+                <a href="catalogue.html" class="bg-black text-white px-6 py-2 rounded hover:bg-gray-800 transition inline-block">
+                    Continue Shopping
+                </a>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="cart-table w-full mb-6">
+                    <thead>
+                        <tr>
+                            <th>Cover</th>
+                            <th>Book Title</th>
+                            <th>Author</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Total</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cart-items">
+                        </tbody>
+                </table>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-between items-start mt-8 border-t pt-6 promo-code-section">
+                
+                <div class="mb-6 md:mb-0">
+                    <label class="block text-gray-700 font-bold mb-2">Promo Code</label>
+                    <div class="flex">
+                        <input type="text" id="promo-code" placeholder="Enter code (e.g. SAVE10)" class="border p-2 rounded-l focus:outline-none">
+                        <button onclick="applyPromo()" class="bg-gray-800 text-white px-4 py-2 rounded-r hover:bg-gray-700">Apply</button>
+                    </div>
+                </div>
+
+                <div id="cart-total" class="text-right w-full md:w-1/3 hidden">
+                    </div>
+            </div>
+
+            <div class="checkout-actions text-right mt-6">
+                <button class="checkout-btn bg-green-600 text-white font-bold py-3 px-8 rounded hover:bg-green-700 transition" onclick="proceedToCheckout()">
+                    Proceed to Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartTotalElement = document.getElementById('cart-total');
+            const cartEmptyMessage = document.getElementById('cart-empty-message');
+            const promoSection = document.querySelector('.promo-code-section');
+            const checkoutActions = document.querySelector('.checkout-actions');
+            const cartTable = document.querySelector('.cart-table');
+            
+            let promoApplied = false;
+
+            function renderCart() {
+                cartItemsContainer.innerHTML = '';
+                let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                let grandTotal = 0;
+                let finalTotal = 0;
+
+                if (cart.length === 0) {
+                    cartEmptyMessage.classList.remove('hidden');
+                    cartTable.classList.add('hidden');
+                    cartTotalElement.classList.add('hidden');
+                    promoSection.classList.add('hidden');
+                    checkoutActions.classList.add('hidden');
+                } else {
+                    cartEmptyMessage.classList.add('hidden');
+                    cartTable.classList.remove('hidden');
+                    promoSection.classList.remove('hidden');
+                    checkoutActions.classList.remove('hidden');
+                    
+                    cart.forEach((item) => {
+                        const itemTotal = item.price * item.quantity;
+                        grandTotal += itemTotal;
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td><img src="${item.image}" alt="${item.title} Cover" class="w-12 h-auto rounded"></td>
+                            <td class="font-medium">${item.title}</td>
+                            <td class="text-gray-600">${item.author}</td>
+                            <td>₹${item.price.toFixed(2)}</td>
+                            <td>
+                                <div class="quantity-control flex items-center">
+                                    <button class="bg-gray-200 px-2 rounded hover:bg-gray-300 quantity-decrease-btn" data-id="${item.id}">-</button>
+                                    <input type="number" class="quantity-input w-12 text-center mx-1 border rounded" value="${item.quantity}" data-id="${item.id}" min="1">
+                                    <button class="bg-gray-200 px-2 rounded hover:bg-gray-300 quantity-increase-btn" data-id="${item.id}">+</button>
+                                </div>
+                            </td>
+                            <td class="font-bold">₹${itemTotal.toFixed(2)}</td>
+                            <td><button class="remove-btn bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 text-sm" data-id="${item.id}">Remove</button></td>
+                        `;
+                        cartItemsContainer.appendChild(row);
+                    });
+                    
+                    // Calculate Totals
+                    finalTotal = grandTotal;
+                    let discountHTML = '';
+                    
+                    if (promoApplied) {
+                        const discount = grandTotal * 0.10; // 10% discount example
+                        finalTotal = grandTotal - discount;
+                        discountHTML = `<p class="text-green-600 mb-2">Discount (10%): -₹${discount.toFixed(2)}</p>`;
+                    }
+
+                    cartTotalElement.innerHTML = `
+                        <p class="mb-2 text-gray-600">Subtotal: ₹${grandTotal.toFixed(2)}</p>
+                        ${discountHTML}
+                        <p class="text-2xl font-bold text-gray-800 border-t pt-2 mt-2">Total: ₹${finalTotal.toFixed(2)}</p>
+                    `;
+                    
+                    cartTotalElement.classList.remove('hidden');
+                }
+                
+                attachEventListeners();
+                
+                // Notify parent window (index.html) to update the cart icon in the header
+                window.parent.postMessage('update-cart-icon', '*');
+            }
+
+            function attachEventListeners() {
+                document.querySelectorAll('.remove-btn').forEach(button => {
+                    button.addEventListener('click', (event) => {
+                        const idToRemove = event.target.dataset.id;
+                        removeBook(idToRemove);
+                    });
+                });
+
+                document.querySelectorAll('.quantity-increase-btn').forEach(button => {
+                    button.addEventListener('click', (event) => {
+                        const id = event.target.dataset.id;
+                        updateQuantity(id, 1);
+                    });
+                });
+
+                document.querySelectorAll('.quantity-decrease-btn').forEach(button => {
+                    button.addEventListener('click', (event) => {
+                        const id = event.target.dataset.id;
+                        updateQuantity(id, -1);
+                    });
+                });
+                
+                document.querySelectorAll('.quantity-input').forEach(input => {
+                    input.addEventListener('change', (event) => {
+                        const id = event.target.dataset.id;
+                        const newQuantity = parseInt(event.target.value, 10);
+                        if (newQuantity > 0) {
+                            setQuantity(id, newQuantity);
+                        } else {
+                            removeBook(id);
+                        }
+                    });
+                });
+            }
+
+            function removeBook(id) {
+                let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                cart = cart.filter(item => item.id !== id);
+                localStorage.setItem('cart', JSON.stringify(cart));
+                renderCart();
+            }
+
+            function updateQuantity(id, change) {
+                let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                const bookToUpdate = cart.find(item => item.id === id);
+
+                if (bookToUpdate) {
+                    bookToUpdate.quantity += change;
+                    if (bookToUpdate.quantity <= 0) {
+                        removeBook(id);
+                    } else {
+                        localStorage.setItem('cart', JSON.stringify(cart));
+                        renderCart();
+                    }
+                }
+            }
+            
+            function setQuantity(id, newQuantity) {
+                let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                const bookToUpdate = cart.find(item => item.id === id);
+
+                if (bookToUpdate) {
+                    bookToUpdate.quantity = newQuantity;
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    renderCart();
+                }
+            }
+
+            window.applyPromo = function() {
+                const promoCodeInput = document.getElementById('promo-code');
+                const code = promoCodeInput.value.toUpperCase().trim();
+                const validPromoCodes = ["SAVE10", "PROMO20"]; // Dummy valid codes
+
+                if (validPromoCodes.includes(code) && !promoApplied) {
+                    promoApplied = true;
+                    alert("Promo code applied successfully! You got 10% off.");
+                    renderCart();
+                } else if (promoApplied) {
+                    alert("A promo code is already applied.");
+                } else {
+                    alert("Invalid promo code.");
+                }
+            };
+            
+            window.proceedToCheckout = function() {
+                window.location.href = "checkout.html";
+            };
+
+            // Initial Render
+            renderCart();
+        });
+    </script>
+</body>
+</html>

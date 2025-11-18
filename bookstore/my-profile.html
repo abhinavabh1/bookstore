@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="inner-page-container text-center">
+        <h2>My Profile</h2>
+        
+        <div class="bg-white p-8 rounded-lg shadow-md inline-block text-left w-full max-w-lg border border-gray-200">
+            
+            <div id="view-mode">
+                <div class="flex items-center space-x-4 mb-6">
+                    <div class="bg-yellow-200 rounded-full p-4 border-2 border-yellow-400">
+                        <span class="text-4xl">👤</span>
+                    </div>
+                    <div>
+                        <h3 id="display-name" class="text-2xl font-bold text-gray-800">Student User</h3>
+                        <p class="text-gray-500 text-sm">Manage your account settings here.</p>
+                    </div>
+                </div>
+                
+                <div class="border-t border-gray-100 pt-6 space-y-3">
+                    <div class="flex justify-between">
+                        <span class="text-gray-600 font-medium">Email:</span>
+                        <span id="display-email" class="text-gray-800 font-semibold">user@example.com</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-600 font-medium">Member Since:</span>
+                        <span id="display-joined" class="text-gray-800">2025</span>
+                    </div>
+                </div>
+
+                <div class="mt-8 text-center space-y-3">
+                    <button onclick="toggleEditMode()" class="w-full bg-black text-white font-bold py-2 px-6 rounded hover:bg-gray-800 transition">
+                        Edit Profile
+                    </button>
+                    <button class="w-full border border-red-500 text-red-600 font-bold py-2 px-6 rounded hover:bg-red-50 transition" onclick="performLogout()">
+                        Logout
+                    </button>
+                </div>
+            </div>
+
+            <div id="edit-mode" class="hidden">
+                <h3 class="text-xl font-bold text-gray-800 mb-4 border-b pb-2">Edit Details</h3>
+                <form id="profile-form" class="space-y-4">
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-1">Full Name</label>
+                        <input type="text" id="edit-name" class="w-full border p-2 rounded focus:border-yellow-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-1">Email Address</label>
+                        <input type="email" id="edit-email" class="w-full border p-2 rounded focus:border-yellow-500 outline-none">
+                    </div>
+                    
+                    <div class="flex space-x-3 mt-6">
+                        <button type="button" onclick="saveProfile()" class="flex-1 bg-green-600 text-white font-bold py-2 rounded hover:bg-green-700 transition">
+                            Save Changes
+                        </button>
+                        <button type="button" onclick="toggleEditMode()" class="flex-1 bg-gray-300 text-gray-700 font-bold py-2 rounded hover:bg-gray-400 transition">
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <p class="mt-6 text-center">
+                <a href="login.html" target="_top" class="text-sm text-blue-600 hover:underline">Switch to another account</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Default profile data (fallback)
+        const defaultProfile = {
+            name: "Student User",
+            email: "user@example.com",
+            joined: new Date().getFullYear()
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProfile();
+        });
+
+        function loadProfile() {
+            // Try to get profile from storage, otherwise use default
+            const storedProfile = JSON.parse(localStorage.getItem('userProfile')) || defaultProfile;
+            
+            // Update View Mode
+            document.getElementById('display-name').textContent = storedProfile.name;
+            document.getElementById('display-email').textContent = storedProfile.email;
+            document.getElementById('display-joined').textContent = storedProfile.joined;
+
+            // Pre-fill Edit Form
+            document.getElementById('edit-name').value = storedProfile.name;
+            document.getElementById('edit-email').value = storedProfile.email;
+        }
+
+        function toggleEditMode() {
+            const viewMode = document.getElementById('view-mode');
+            const editMode = document.getElementById('edit-mode');
+            
+            // Toggle visibility classes
+            if (editMode.classList.contains('hidden')) {
+                editMode.classList.remove('hidden');
+                viewMode.classList.add('hidden');
+            } else {
+                editMode.classList.add('hidden');
+                viewMode.classList.remove('hidden');
+            }
+        }
+
+        function saveProfile() {
+            const newName = document.getElementById('edit-name').value;
+            const newEmail = document.getElementById('edit-email').value;
+
+            if (!newName || !newEmail) {
+                alert("Please fill in all fields.");
+                return;
+            }
+
+            // Create updated object keeping the original join date
+            const currentProfile = JSON.parse(localStorage.getItem('userProfile')) || defaultProfile;
+            const updatedProfile = {
+                name: newName,
+                email: newEmail,
+                joined: currentProfile.joined
+            };
+
+            // Save to Local Storage
+            localStorage.setItem('userProfile', JSON.stringify(updatedProfile));
+            
+            // Reload the view and switch back
+            loadProfile();
+            toggleEditMode();
+            alert("Profile updated successfully!");
+        }
+
+        function performLogout() {
+            if (confirm('Are you sure you want to log out?')) {
+                localStorage.setItem('isLoggedIn', 'false');
+                window.top.location.href = 'logout.html'; 
+            }
+        }
+    </script>
+</body>
+</html>

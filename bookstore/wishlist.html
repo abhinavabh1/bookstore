@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="inner-page-container">
+        <h2>My Wishlist</h2>
+        
+        <div id="wishlist-content">
+            
+            <div id="wishlist-empty-message" class="hidden text-center py-8">
+                <p class="text-gray-600 text-lg mb-4">Your wishlist is currently empty. Start saving some books!</p>
+                <a href="catalogue.html" class="bg-black text-white px-6 py-2 rounded hover:bg-gray-800 transition inline-block">
+                    Browse Books
+                </a>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="wishlist-table w-full hidden">
+                    <thead>
+                        <tr>
+                            <th>Cover</th>
+                            <th>Book Title</th>
+                            <th>Author</th>
+                            <th>Price</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="wishlist-items">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const wishlistItemsContainer = document.getElementById('wishlist-items');
+            const wishlistTable = document.querySelector('.wishlist-table');
+            const wishlistEmptyMessage = document.getElementById('wishlist-empty-message');
+
+            function renderWishlist() {
+                wishlistItemsContainer.innerHTML = '';
+                let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+
+                if (wishlist.length === 0) {
+                    wishlistEmptyMessage.classList.remove('hidden');
+                    wishlistTable.classList.add('hidden');
+                } else {
+                    wishlistEmptyMessage.classList.add('hidden');
+                    wishlistTable.classList.remove('hidden');
+                    
+                    wishlist.forEach(item => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td><img src="${item.image}" alt="${item.title} Cover" class="w-12 h-auto rounded shadow-sm"></td>
+                            <td class="font-medium text-gray-800">${item.title}</td>
+                            <td class="text-gray-600">${item.author}</td>
+                            <td class="font-bold text-gray-800">₹${item.price.toFixed(2)}</td>
+                            <td>
+                                <button class="remove-btn bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 text-sm transition" data-id="${item.id}">
+                                    Remove
+                                </button>
+                            </td>
+                        `;
+                        wishlistItemsContainer.appendChild(row);
+                    });
+
+                    // Attach event listeners to the new buttons
+                    document.querySelectorAll('.remove-btn').forEach(button => {
+                        button.addEventListener('click', (event) => {
+                            const idToRemove = event.target.dataset.id;
+                            removeBook(idToRemove);
+                        });
+                    });
+                }
+            }
+
+            function removeBook(id) {
+                let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+                wishlist = wishlist.filter(item => item.id !== id);
+                localStorage.setItem('wishlist', JSON.stringify(wishlist));
+                
+                // Re-render to update the UI immediately
+                renderWishlist();
+            }
+
+            // Initial Render
+            renderWishlist();
+        });
+    </script>
+</body>
+</html>

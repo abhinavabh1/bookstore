@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Feedback</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="inner-page-container">
+        <h2>We Value Your Feedback</h2>
+        <p class="text-gray-600 mb-6">Let us know what you think about our bookstore. We are always looking to improve.</p>
+        
+        <form id="feedback-form" class="max-w-lg bg-white border p-6 rounded shadow-sm">
+            <div class="mb-4">
+                <label class="block text-gray-700 font-bold mb-2">Name</label>
+                <input type="text" class="w-full border p-2 rounded" required>
+            </div>
+            <div class="mb-4">
+                <label class="block text-gray-700 font-bold mb-2">Email</label>
+                <input type="email" class="w-full border p-2 rounded" required>
+            </div>
+            <div class="mb-4">
+                <label class="block text-gray-700 font-bold mb-2">Message</label>
+                <textarea class="w-full border p-2 rounded h-32" required></textarea>
+            </div>
+            <button type="submit" class="bg-yellow-400 hover:bg-yellow-500 text-black font-bold py-2 px-4 rounded">
+                Submit Feedback
+            </button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('feedback-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert("Thank you for your feedback! We appreciate it.");
+            document.getElementById('feedback-form').reset();
+        });
+    </script>
+</body>
+</html>
